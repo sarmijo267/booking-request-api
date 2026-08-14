@@ -1,0 +1,82 @@
+{
+  "info": {
+    "_postman_id": "9f6d1e3d-7f3a-4c7b-8f4a-booking-api",
+    "name": "Booking Request API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"},
+    {"key": "bookingId", "value": "1"}
+  ],
+  "item": [
+    {
+      "name": "Listar bookings",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/bookings"
+      }
+    },
+    {
+      "name": "Listar con filtros",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/bookings?taxId=76.123.456-7&status=DRAFT&freightMode=SEA&dateFrom=2026-01-01&dateTo=2026-12-31"
+      }
+    },
+    {
+      "name": "Obtener booking",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/bookings/{{bookingId}}"
+      }
+    },
+    {
+      "name": "Crear booking",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookingCode\": \"BK-2026-0001\",\n  \"issueDate\": \"2026-08-12\",\n  \"expirationDate\": \"2026-09-12\",\n  \"currency\": \"USD\",\n  \"incotermCode\": \"FOB\",\n  \"freightMode\": \"SEA\",\n  \"originCountry\": \"China\",\n  \"destinationCountry\": \"Chile\",\n  \"fobValue\": 12500.00,\n  \"taxId\": \"76.123.456-7\",\n  \"items\": [\n    {\n      \"sku\": \"SKU-001\",\n      \"description\": \"Notebook 15 pulgadas\",\n      \"quantity\": 10,\n      \"unitPrice\": 800.00\n    },\n    {\n      \"sku\": \"SKU-002\",\n      \"description\": \"Mouse inalámbrico\",\n      \"quantity\": 20,\n      \"unitPrice\": 25.00\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Actualizar booking",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/bookings/{{bookingId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"issueDate\": \"2026-08-13\",\n  \"expirationDate\": \"2026-09-20\",\n  \"fobValue\": 13000.00,\n  \"currency\": \"USD\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Cambiar DRAFT a CONFIRMED",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/bookings/{{bookingId}}/status",
+        "body": {"mode": "raw", "raw": "{\"status\":\"CONFIRMED\"}"}
+      }
+    },
+    {
+      "name": "Cambiar CONFIRMED a CANCELLED",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/bookings/{{bookingId}}/status",
+        "body": {"mode": "raw", "raw": "{\"status\":\"CANCELLED\"}"}
+      }
+    },
+    {
+      "name": "Eliminar booking - soft delete",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/bookings/{{bookingId}}"
+      }
+    }
+  ]
+}
