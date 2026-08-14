@@ -31,7 +31,6 @@ public class BookingRequestController {
                 taxId, status, freightMode, dateFrom, dateTo, bookingCode));
     }
 
-
     @GetMapping("/{id}")
     public ResponseEntity<BookingResponse> findById(@PathVariable Long id) {
         return ResponseEntity.ok(service.findById(id));
@@ -43,7 +42,6 @@ public class BookingRequestController {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request));
     }
 
-
     @PatchMapping("/{id}")
     public ResponseEntity<BookingResponse> update(
             @PathVariable Long id,
@@ -51,7 +49,6 @@ public class BookingRequestController {
         return ResponseEntity.ok(service.update(id, request));
     }
 
-    
     @PatchMapping("/{id}/status")
     public ResponseEntity<BookingResponse> changeStatus(
             @PathVariable Long id,

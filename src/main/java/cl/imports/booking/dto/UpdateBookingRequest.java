@@ -7,8 +7,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public record UpdateBookingRequest(
-        @NotNull LocalDate issueDate,
-        @NotNull LocalDate expirationDate,
-        @NotNull @DecimalMin("0.00") BigDecimal fobValue,
-        @NotBlank String currency
-) {}
+                @NotNull LocalDate issueDate,
+                @NotNull LocalDate expirationDate,
+                @NotNull @DecimalMin("0.00") BigDecimal fobValue,
+                @NotBlank String currency) {
+}

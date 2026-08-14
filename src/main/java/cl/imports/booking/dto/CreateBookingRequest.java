@@ -9,15 +9,15 @@ import java.time.LocalDate;
 import java.util.List;
 
 public record CreateBookingRequest(
-        @NotBlank String bookingCode,
-        @NotNull LocalDate issueDate,
-        @NotNull LocalDate expirationDate,
-        @NotBlank String currency,
-        @NotNull IncotermCode incotermCode,
-        @NotNull FreightMode freightMode,
-        @NotBlank String originCountry,
-        @NotBlank String destinationCountry,
-        @NotNull @DecimalMin(value = "0.00") BigDecimal fobValue,
-        @NotBlank String taxId,
-        @NotEmpty List<@Valid BookingItemRequest> items
-) {}
+                @NotBlank String bookingCode,
+                @NotNull LocalDate issueDate,
+                @NotNull LocalDate expirationDate,
+                @NotBlank String currency,
+                @NotNull IncotermCode incotermCode,
+                @NotNull FreightMode freightMode,
+                @NotBlank String originCountry,
+                @NotBlank String destinationCountry,
+                @NotNull @DecimalMin(value = "0.00") BigDecimal fobValue,
+                @NotBlank String taxId,
+                @NotEmpty List<@Valid BookingItemRequest> items) {
+}

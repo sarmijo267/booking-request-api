@@ -20,10 +20,13 @@ import static org.mockito.Mockito.*;
 @ExtendWith(org.mockito.junit.jupiter.MockitoExtension.class)
 class BookingRequestServiceImplTest {
 
-    @Mock BookingRequestRepository bookingRepository;
-    @Mock SupplierRepository supplierRepository;
+    @Mock
+    BookingRequestRepository bookingRepository;
+    @Mock
+    SupplierRepository supplierRepository;
 
-    @InjectMocks BookingRequestServiceImpl service;
+    @InjectMocks
+    BookingRequestServiceImpl service;
 
     private Supplier supplier;
 
@@ -41,8 +44,7 @@ class BookingRequestServiceImplTest {
                 "BK-1", LocalDate.of(2026, 8, 1), LocalDate.of(2026, 8, 31),
                 "USD", IncotermCode.FOB, FreightMode.SEA, "China", "Chile",
                 new BigDecimal("1000"), "76.123.456-7",
-                List.of(new BookingItemRequest("SKU-1", "Product", 3, new BigDecimal("10.50")))
-        );
+                List.of(new BookingItemRequest("SKU-1", "Product", 3, new BigDecimal("10.50"))));
 
         when(bookingRepository.existsByBookingCodeIgnoreCase("BK-1")).thenReturn(false);
         when(supplierRepository.findByTaxId("76.123.456-7")).thenReturn(Optional.of(supplier));
@@ -62,8 +64,7 @@ class BookingRequestServiceImplTest {
                 "BK-2", LocalDate.of(2026, 9, 1), LocalDate.of(2026, 8, 1),
                 "USD", IncotermCode.FOB, FreightMode.AIR, "China", "Chile",
                 BigDecimal.TEN, "76.123.456-7",
-                List.of(new BookingItemRequest("SKU-1", "Product", 1, BigDecimal.TEN))
-        );
+                List.of(new BookingItemRequest("SKU-1", "Product", 1, BigDecimal.TEN)));
 
         assertThrows(BusinessException.class, () -> service.create(request));
         verifyNoInteractions(supplierRepository);

@@ -5,7 +5,11 @@ import lombok.*;
 
 @Entity
 @Table(name = "suppliers", uniqueConstraints = @UniqueConstraint(name = "uk_supplier_tax_id", columnNames = "tax_id"))
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Supplier {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

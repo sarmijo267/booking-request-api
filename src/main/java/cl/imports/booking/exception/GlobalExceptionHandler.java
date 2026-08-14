@@ -16,7 +16,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error(ex.getMessage(), 404));
     }
 
-    @ExceptionHandler({BusinessException.class, IllegalArgumentException.class})
+    @ExceptionHandler({ BusinessException.class, IllegalArgumentException.class })
     ResponseEntity<?> business(RuntimeException ex) {
         return ResponseEntity.badRequest().body(error(ex.getMessage(), 400));
     }

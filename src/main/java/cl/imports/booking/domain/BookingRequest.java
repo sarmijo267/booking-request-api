@@ -16,7 +16,11 @@ import java.util.List;
         @Index(name = "idx_booking_status", columnList = "status"),
         @Index(name = "idx_booking_freight_mode", columnList = "freight_mode")
 })
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class BookingRequest {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -71,9 +75,12 @@ public class BookingRequest {
 
     @PrePersist
     void prePersist() {
-        if (createdAt == null) createdAt = LocalDateTime.now();
-        if (active == null) active = true;
-        if (status == null) status = BookingStatus.DRAFT;
+        if (createdAt == null)
+            createdAt = LocalDateTime.now();
+        if (active == null)
+            active = true;
+        if (status == null)
+            status = BookingStatus.DRAFT;
     }
 
     public void addItem(BookingItem item) {
