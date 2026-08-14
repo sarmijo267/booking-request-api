@@ -48,7 +48,7 @@ Luego ejecutar:
 psql -U postgres -d booking_db -f sql/schema.sql
 ```
 
-El script crea las tablas y dos proveedores iniciales.
+El script crea las tablas y tres proveedores iniciales.
 
 Por defecto `application.properties` usa:
 
